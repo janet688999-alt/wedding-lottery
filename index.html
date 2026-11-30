@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -10,11 +9,12 @@
 :root {
   --blue: #dceefa;
   --blue2: #c8e1f6;
+  --blue3: #edf7ff;
   --gold: #b38a43;
   --gold2: #d8b76a;
   --deep: #3f6284;
   --ink: #557b9f;
-  --white: #ffffff;
+  --ivory: #fffdf8;
   --line: #d8c79f;
   --shadow: 0 18px 55px rgba(74,112,147,.14);
 }
@@ -26,9 +26,9 @@
 body {
   margin: 0;
   min-height: 100vh;
+  padding: 24px 16px;
   display: grid;
   place-items: center;
-  padding: 22px;
   background:
     radial-gradient(circle at 12% 12%, #f7fcff 0, transparent 32%),
     linear-gradient(140deg, #eaf5fd, #d5e8f8 55%, #edf7ff);
@@ -42,66 +42,61 @@ body {
 }
 
 .card {
-  position: relative;
-  overflow: hidden;
-  background: rgba(255,255,255,.94);
-  border: 1px solid rgba(179,138,67,.5);
+  width: 100%;
+  background: linear-gradient(180deg, #fffdf8, #f7fbff);
+  border: 2px solid var(--gold2);
   border-radius: 28px;
-  padding: 34px 25px 30px;
+  padding: 32px 22px;
   text-align: center;
   box-shadow: var(--shadow);
-}
-
-.card::before,
-.card::after {
-  content: "";
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  border: 1px solid rgba(179,138,67,.15);
-  border-radius: 50%;
-  pointer-events: none;
+  position: relative;
+  overflow: hidden;
 }
 
 .card::before {
-  top: -65px;
-  right: -55px;
-}
-
-.card::after {
-  bottom: -70px;
-  left: -55px;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: linear-gradient(
+    90deg,
+    #c8e1f6,
+    #d8b76a,
+    #c8e1f6,
+    #d8b76a
+  );
 }
 
 .ornament {
   color: var(--gold);
   font-size: 24px;
   letter-spacing: 12px;
-  margin: 0 0 18px;
+  margin: 4px 0 22px;
 }
 
 .names {
   color: var(--gold);
   font-size: 19px;
-  letter-spacing: 5px;
+  letter-spacing: 8px;
   font-weight: 600;
-  margin: 6px 0 12px;
+  margin: 12px 0;
 }
 
 .title {
-  color: var(--deep);
-  font-size: clamp(28px, 8vw, 36px);
+  font-size: clamp(30px, 8vw, 40px);
   font-weight: 800;
-  letter-spacing: 3px;
-  line-height: 1.45;
-  margin: 0;
+  letter-spacing: 6px;
+  color: var(--deep);
+  margin: 20px 0;
 }
 
 .slogan {
   color: var(--gold);
-  font-size: 16px;
-  letter-spacing: 3px;
-  margin: 16px 0 24px;
+  font-size: 17px;
+  letter-spacing: 5px;
+  margin: 18px 0 26px;
 }
 
 .rule {
@@ -110,60 +105,86 @@ body {
     90deg,
     transparent,
     var(--gold2),
-    var(--line),
+    var(--blue2),
+    var(--gold2),
     transparent
   );
-  margin: 24px 0;
+  margin: 30px 0;
 }
 
 .label {
-  color: var(--deep);
-  font-size: 17px;
-  letter-spacing: 2px;
-  line-height: 1.8;
-  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  margin: 26px 0;
 }
 
 .ticket {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 10px 0;
-  margin: 0 auto 20px;
+  gap: 12px;
+  margin: 26px 0;
+  min-height: 150px;
 }
 
 .number {
-  min-height: 66px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(179,138,67,.45);
-  border-radius: 15px;
-  background: linear-gradient(180deg, #f9fcff, #edf6fc);
-  color: var(--gold);
-  font-size: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 78px;
+  border-radius: 16px;
+  border: 1.5px solid var(--gold2);
+  background: linear-gradient(145deg, #eaf5fd, #fffdf8);
+  color: var(--deep);
+  font-size: 28px;
   font-weight: 700;
-  letter-spacing: 1px;
-  box-shadow: 0 3px 9px rgba(74,112,147,.05);
+  box-shadow: 0 3px 10px rgba(74,112,147,.08);
+  animation: reveal .45s ease both;
 }
 
-.ticket.empty .number {
-  color: #a9bfd2;
-  font-size: 20px;
+.number:nth-child(2) { animation-delay: .08s; }
+.number:nth-child(3) { animation-delay: .16s; }
+.number:nth-child(4) { animation-delay: .24s; }
+.number:nth-child(5) { animation-delay: .32s; }
+.number:nth-child(6) { animation-delay: .40s; }
+
+.number.empty {
+  color: #b9cddd;
+  background: linear-gradient(145deg, #f0f8ff, #fffdf8);
+  font-size: 24px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .button {
   width: 100%;
   border: 1px solid var(--gold);
-  border-radius: 999px;
-  padding: 15px 18px;
-  background: linear-gradient(135deg, #d8eafa, #bddaf1);
-  color: var(--deep);
-  font-size: 17px;
+  border-radius: 16px;
+  padding: 19px 14px;
+  background: linear-gradient(135deg, #d8b76a, #b38a43);
+  color: #fffdf8;
+  font-family: inherit;
+  font-size: 19px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 4px;
+  box-shadow: 0 6px 18px rgba(179,138,67,.23);
   cursor: pointer;
-  transition: .2s ease;
-  box-shadow: 0 5px 14px rgba(74,112,147,.12);
+  transition: transform .2s, opacity .2s, box-shadow .2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(179,138,67,.30);
 }
 
 .button:active {
@@ -172,44 +193,61 @@ body {
 
 .button:disabled {
   cursor: not-allowed;
-  opacity: .7;
+  opacity: .65;
+  transform: none;
 }
 
 .status {
-  min-height: 28px;
-  margin: 14px 0 4px;
+  min-height: 50px;
+  margin: 18px 0;
   font-size: 14px;
-  line-height: 1.7;
-  color: var(--deep);
-  overflow-wrap: anywhere;
+  line-height: 1.8;
+  color: var(--ink);
 }
 
 .small {
   font-size: 14px;
-  color: #8196a8;
-  line-height: 1.9;
-  margin: 18px 0;
+  line-height: 2;
+  color: #7894ad;
+  margin-top: 26px;
+}
+
+.wish {
+  color: var(--deep);
+  font-size: 16px;
+  line-height: 2;
+  margin: 38px 0 12px;
+}
+
+.heart {
+  color: var(--gold);
+  font-size: 22px;
 }
 
 .footer {
   color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin: 24px 0 0;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-top: 28px;
+  line-height: 2;
 }
 
 @media (max-width: 380px) {
-  body {
-    padding: 14px;
+  .card {
+    padding: 28px 16px;
   }
 
-  .card {
-    padding: 28px 18px;
+  .ticket {
+    gap: 9px;
   }
 
   .number {
-    min-height: 58px;
-    font-size: 22px;
+    min-height: 70px;
+    font-size: 24px;
+  }
+
+  .title {
+    letter-spacing: 4px;
   }
 }
 </style>
@@ -235,12 +273,12 @@ body {
     </p>
 
     <div class="ticket empty" id="ticket" aria-live="polite">
-      <div class="number">—</div>
-      <div class="number">—</div>
-      <div class="number">—</div>
-      <div class="number">—</div>
-      <div class="number">—</div>
-      <div class="number">—</div>
+      <div class="number empty">—</div>
+      <div class="number empty">—</div>
+      <div class="number empty">—</div>
+      <div class="number empty">—</div>
+      <div class="number empty">—</div>
+      <div class="number empty">—</div>
     </div>
 
     <button class="button" id="claim">
@@ -251,9 +289,9 @@ body {
       每位來賓限領一次，號碼領取後將保留。
     </p>
 
-    <p class="small">
+    <p class="wish">
       願今天的相聚，為您留下美好回憶。<br>
-      祝您幸運滿滿 ♡
+      祝您幸運滿滿 <span class="heart">♡</span>
     </p>
 
     <div class="rule"></div>
@@ -266,158 +304,128 @@ body {
 </div>
 
 <script>
-/* =====================================
-   SUPABASE CONNECTION
-===================================== */
-
 const SUPABASE_URL =
   'https://xdfcycnukepbwvsuraey.supabase.co';
 
 const SUPABASE_ANON_KEY =
   'sb_publishable_2VF0XJ14xu700NKNlGBU5g_LU7DbcW5';
 
-/* =====================================
-   STORAGE
-===================================== */
-
 const TOKEN_STORAGE_KEY =
   'zhenming_peijun_lottery_claim_token_v1';
-
-/* =====================================
-   PAGE ELEMENTS
-===================================== */
 
 const claimButton = document.getElementById('claim');
 const statusEl = document.getElementById('status');
 const ticketEl = document.getElementById('ticket');
 const ticketLabel = document.getElementById('ticketLabel');
 
-/* =====================================
-   CREATE OR GET GUEST TOKEN
-===================================== */
-
 function getOrCreateToken() {
   let token = localStorage.getItem(TOKEN_STORAGE_KEY);
 
   if (!token) {
     token = crypto.randomUUID();
-
     localStorage.setItem(TOKEN_STORAGE_KEY, token);
   }
 
   return token;
 }
 
-/* =====================================
-   FORMAT TICKET NUMBERS
-===================================== */
+function renderTicket(numbers) {
+  ticketEl.innerHTML = '';
 
-function formatTicket(numbers) {
-  return numbers.map(number =>
-    String(number).padStart(2, '0')
-  );
-}
-
-/* =====================================
-   DISPLAY CLAIMED TICKET
-===================================== */
-
-function renderTicket(numbers, registrationNumber) {
-  const formattedNumbers = formatTicket(numbers);
-
-  ticketEl.innerHTML = formattedNumbers
-    .map(number =>
-      `<div class="number">${number}</div>`
-    )
-    .join('');
+  numbers.forEach((number, index) => {
+    const box = document.createElement('div');
+    box.className = 'number';
+    box.style.animationDelay = (index * 0.08) + 's';
+    box.textContent = number;
+    ticketEl.appendChild(box);
+  });
 
   ticketEl.classList.remove('empty');
-
-  ticketLabel.textContent = '您的專屬幸運號碼';
-
-  statusEl.textContent = registrationNumber
-    ? `領取成功！登記序號 #${registrationNumber}`
-    : '領取成功！請保存您的幸運號碼。';
-
-  claimButton.textContent = '已領取我的幸運號碼';
-  claimButton.disabled = true;
 }
 
-/* =====================================
-   CLAIM TICKET
-===================================== */
+function showMessage(message) {
+  statusEl.textContent = message;
+}
 
-async function claimLotteryTicket() {
+async function claimTicket() {
   claimButton.disabled = true;
-  claimButton.textContent = '領取中，請稍候…';
-  statusEl.textContent = '正在為您準備專屬幸運號碼…';
+  claimButton.textContent = '幸運號碼領取中…';
+  showMessage('正在為您準備專屬幸運號碼，請稍候…');
 
   try {
     const token = getOrCreateToken();
 
     const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/rpc/claim_lottery_ticket`,
+      SUPABASE_URL + '/rest/v1/rpc/claim_lottery_ticket',
       {
         method: 'POST',
-
         headers: {
           'Content-Type': 'application/json',
           'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
         },
-
         body: JSON.stringify({
           p_claim_token: token
         })
       }
     );
 
-    const data = await response.json();
+    const raw = await response.text();
 
     if (!response.ok) {
-      throw new Error(
-        data.message ||
-        data.details ||
-        data.hint ||
-        '領取失敗，請稍後再試。'
-      );
+      throw new Error(raw || '領取失敗');
     }
 
-    const result = Array.isArray(data)
-      ? data[0]
-      : data;
+    let result = JSON.parse(raw);
 
-    if (!result || !result.ticket_numbers) {
-      throw new Error(
-        '無法讀取幸運號碼，請聯絡婚禮工作人員。'
-      );
+    if (Array.isArray(result)) {
+      result = result[0];
     }
 
-    renderTicket(
-      result.ticket_numbers,
-      result.registration_number
-    );
+    if (!result) {
+      throw new Error('伺服器沒有回傳抽獎資料');
+    }
+
+    const numbers = result.ticket_numbers;
+    const registrationNumber = result.registration_number;
+
+    if (!Array.isArray(numbers) || numbers.length !== 6) {
+      throw new Error('幸運號碼資料格式不正確');
+    }
+
+    renderTicket(numbers);
+
+    ticketLabel.textContent = '您的專屬幸運號碼';
+
+    if (registrationNumber !== undefined && registrationNumber !== null) {
+      showMessage(
+        '領取成功！登記序號 #' + registrationNumber +
+        '。請保存您的幸運號碼。'
+      );
+    } else {
+      showMessage('領取成功！請保存您的專屬幸運號碼。');
+    }
+
+    if (result.is_winner === true) {
+      showMessage('恭喜您！您已獲得幸運號碼，請留意現場抽獎！');
+    }
+
+    claimButton.textContent = '已領取我的幸運號碼';
+    claimButton.disabled = true;
 
   } catch (error) {
-    console.error('Lottery error:', error);
+    console.error('Lottery claim error:', error);
 
-    statusEl.textContent =
-      error.message ||
-      '系統忙碌中，請稍後再試。';
+    showMessage(
+      '領取暫時未能完成，請確認網絡連線後再試。'
+    );
 
     claimButton.disabled = false;
     claimButton.textContent = '重新領取幸運號碼';
   }
 }
 
-/* =====================================
-   BUTTON
-===================================== */
-
-claimButton.addEventListener(
-  'click',
-  claimLotteryTicket
-);
+claimButton.addEventListener('click', claimTicket);
 </script>
 
 </body>
