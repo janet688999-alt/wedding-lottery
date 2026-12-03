@@ -428,5 +428,21 @@ async function claimTicket() {
 }
 
 claimButton.addEventListener('click', claimTicket);
+// Automatically refresh guest page once every day
+function scheduleDailyRefresh() {
+  const now = new Date();
+  const nextRefresh = new Date(now);
+
+  nextRefresh.setDate(now.getDate() + 1);
+  nextRefresh.setHours(0, 0, 0, 0);
+
+  const delay = nextRefresh.getTime() - now.getTime();
+
+  setTimeout(() => {
+    window.location.reload();
+  }, delay);
+}
+
+scheduleDailyRefresh();
 </script>
 
